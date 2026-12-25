@@ -1,0 +1,6 @@
+{
+  "name": "แยกขยะให้ถูกถัง",
+  "description": "เกมฝึกทักษะการแยกขยะ 4 ประเภทตามมาตรฐานประเทศไทย เล่นง่าย จับเวลา นับคะแนน พร้อมคำอธิบายช่วยให้จำได้แม่นยำ",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

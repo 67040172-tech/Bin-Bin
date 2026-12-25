@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Anuphan", "IBM Plex Sans Thai", sans-serif;
+  --font-sans: "IBM Plex Sans Thai", "Anuphan", sans-serif;
+}
+
+:root {
+  --canvas: #f4f7f4;
+  --surface: #ffffff;
+  --ink: #142419;
+  --ink-muted: #4b5d50;
+  --line: #dce5dc;
+}
+
+html,
+body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  touch-action: manipulation;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+}
+
+@keyframes card-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pop-feedback {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shake-wrong {
+  0%, 100% { transform: translateX(0); }
+  22% { transform: translateX(-8px); }
+  45% { transform: translateX(8px); }
+  68% { transform: translateX(-5px); }
+  88% { transform: translateX(5px); }
+}
+
+.animate-card-enter {
+  animation: card-enter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-pop-feedback {
+  animation: pop-feedback 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-shake-wrong {
+  animation: shake-wrong 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-card-enter,
+  .animate-pop-feedback,
+  .animate-shake-wrong {
+    animation: none;
+  }
+}
